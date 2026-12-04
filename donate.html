@@ -13,14 +13,13 @@
   <meta property="og:url" content="https://www.bravelikebeck.org/donate">
   <meta property="og:image" content="https://www.bravelikebeck.org/assets/images/share-donate.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1d1330">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;display=swap">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -35,24 +34,21 @@
           <li><a class="nav-link" href="about-us-1.html">ABOUT US</a></li>
           <li><a class="nav-link" href="beck-s-story.html">MEET BECK'S BUDDIES</a></li>
           <li><a class="nav-link" href="get-involved.html">GET INVOLVED</a></li>
-          <li class="nav-cta"><a class="btn btn-gold" href="donate.html" aria-current="page">DONATE</a></li>
+          <li class="nav-cta"><a class="btn btn-amber" href="donate.html" aria-current="page">DONATE</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="split-hero split-hero--donate">
-      <div class="container split-hero__inner">
-        <div class="split-hero__text">
-          <h1 class="rise">SUPPORT OUR CAUSE</h1>
-          <p class="split-hero__lead rise" style="--delay: 100ms">Brave Like Beck Foundation is dedicated to supporting families with children affected by rare diseases and illnesses. We are committed to providing a support system for these families, offering resources, guidance, and a sense of community. Your contribution can make a significant impact on the lives of these families, providing hope and practical assistance in their time of need. We are driven by the passion to make a difference in the lives of these families. Your support and feedback are crucial in helping us expand our reach,  and improve our services.</p>
+    <section class="donate">
+      <div class="container donate-grid">
+        <div class="donate-intro">
+          <h1>SUPPORT OUR CAUSE</h1>
+          <p>Brave Like Beck Foundation is dedicated to supporting families with children affected by rare diseases and illnesses. We are committed to providing a support system for these families, offering resources, guidance, and a sense of community. Your contribution can make a significant impact on the lives of these families, providing hope and practical assistance in their time of need. We are driven by the passion to make a difference in the lives of these families. Your support and feedback are crucial in helping us expand our reach,  and improve our services.</p>
         </div>
-      </div>
-      <div class="split-hero__media">
-        <img src="assets/images/donate-hero.webp" srcset="assets/images/donate-hero-sm.webp 900w, assets/images/donate-hero.webp 2000w" sizes="(max-width: 899px) 100vw, 52vw" width="2000" height="1335" alt="Baby with stethoscope" fetchpriority="high">
 
-        <form class="donate-card rise" id="donate-form" style="--delay: 180ms">
+        <form class="panel donate-form" id="donate-form">
           <h2>Make a donation</h2>
 
           <fieldset class="field-group">
@@ -78,8 +74,10 @@
             </div>
           </fieldset>
 
-          <button class="btn btn-gold btn-block donate-submit" type="submit"><span>DONATE NOW <span data-amount-label>$10</span></span></button>
+          <button class="btn btn-amber btn-block donate-submit" type="submit"><span>DONATE NOW <span data-amount-label>$10</span></span></button>
         </form>
+
+        <img class="donate-photo" src="assets/images/donate-hero.webp" srcset="assets/images/donate-hero-sm.webp 900w, assets/images/donate-hero.webp 2000w" sizes="(max-width: 899px) 100vw, 640px" width="2000" height="1335" alt="Baby with stethoscope">
       </div>
     </section>
   </main>

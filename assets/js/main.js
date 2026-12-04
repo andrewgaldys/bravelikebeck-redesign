@@ -4,14 +4,6 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Header: subtle shadow once the page scrolls ---------- */
-  var header = document.querySelector('.site-header');
-  if (header) {
-    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 4); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
@@ -42,22 +34,6 @@
     else desktop.addListener(onBreakpoint);
   }
 
-  /* ---------- Reveal sections as they scroll into view ---------- */
-  var revealEls = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
   /* ---------- Hero slideshow ---------- */
   document.querySelectorAll('[data-slideshow]').forEach(function (show) {
     var slides = show.querySelectorAll('.slide');
@@ -66,7 +42,7 @@
 
     var index = 0;
     var timer = null;
-    var delay = 6000; // keep in sync with --slide-time in styles.css
+    var delay = 6000;
 
     var setDot = function (i, active) {
       if (!dots[i]) return;
@@ -76,7 +52,6 @@
     var go = function (next) {
       slides[index].classList.remove('is-active');
       setDot(index, false);
-      void show.offsetWidth; // restart the progress bar even when re-selecting the same slide
       index = (next + slides.length) % slides.length;
       slides[index].classList.add('is-active');
       setDot(index, true);
@@ -92,7 +67,7 @@
       dot.addEventListener('click', function () { go(i); play(); });
     });
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stop(); else { go(index); play(); }
+      if (document.hidden) stop(); else play();
     });
 
     go(0);
